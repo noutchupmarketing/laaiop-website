@@ -16,7 +16,7 @@ SITE = {
     "email": "info@laaiop.be",
     "telefoon_link": "+32471795515",                    # bv. "+32470123456"  (voor tel:-links)
     "whatsapp_nummer": "32471795515",                  # bv. "32470123456"   (zonder + of spaties)
-    "gtm_id": None,                           # bv. "GTM-ABC1234"  (activeert ook cookiebanner)
+    "gtm_id": "GTM-N2ZTP6GS",                          # bv. "GTM-ABC1234"  (activeert ook cookiebanner)
     "intro": True,                            # laadscherm bij het eerste bezoek per sessie (False = uit)
     "form_endpoint": "/api/aanvraag/",       # Vercel-functie in api/aanvraag.mjs (mailt via Resend naar info@laaiop.be)
     "noindex": False,                         # True zolang de site een demo is. Bij lancering: False
