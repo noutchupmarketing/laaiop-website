@@ -11,7 +11,7 @@ import json, os, re, shutil, sys, html, hashlib
 # Zet op True zodra er echte voor-en-na-foto's zijn: dan komt het blok terug op de home.
 VOOR_NA_KLAAR = False
 REVIEWS_KLAAR = False  # True zodra er echte Google-reviews en een score zijn: toont de reviewsectie en de score
-from content import SITE, PLACEHOLDERS, WERKGEBIED, DIENSTEN, FORM_DIENSTEN, SLUG_NAAR_FORM, FAQ_ALGEMEEN, INBEGREPEN
+from content import SITE, PLACEHOLDERS, WERKGEBIED, DIENSTEN, FORM_DIENSTEN, SLUG_NAAR_FORM, FAQ_ALGEMEEN, INBEGREPEN, PARTNERS
 
 MODE = sys.argv[1] if len(sys.argv) > 1 else "prod"
 OUT = "staging" if MODE == "staging" else "dist"
@@ -150,7 +150,7 @@ def header(actief, ctx="standaard"):
             items += f'<li><a href="{u}"{huidig}>{t}</a></li>'
     mob_diensten = "".join('<li><a href="/%s/">%s</a></li>' % (d["slug"], d["naam"]) for d in DIENSTEN)
     mob = (f'<li><details class="mobielmenu__groep"><summary>Diensten</summary><ul>{mob_diensten}<li><a href="/diensten/">Alle diensten</a></li></ul></details></li>'
-           + "".join('<li><a href="%s">%s</a></li>' % (u, t) for t, u in NAV[1:] + [("Voor professionals", "/voor-professionals/"), ("Werkgebied", "/werkgebied/"), ("Veelgestelde vragen", "/veelgestelde-vragen/")]))
+           + "".join('<li><a href="%s">%s</a></li>' % (u, t) for t, u in NAV[1:] + [("Voor professionals", "/voor-professionals/"), ("Partners", "/partners/"), ("Werkgebied", "/werkgebied/"), ("Veelgestelde vragen", "/veelgestelde-vragen/")]))
     return f"""<a class="skiplink" href="#inhoud">Naar de inhoud</a>
 <header class="header">
   <div class="wrap header__in">
@@ -201,11 +201,11 @@ def footer(formeel=False, ctx="standaard"):
       <details class="footer__groep" open><summary><h2>Diensten</h2></summary><ul>{diensten}</ul></details>
       <details class="footer__groep" open><summary><h2>Laaiop</h2></summary><ul>
         <li><a href="/prijzen/">Prijs en offerte</a></li><li><a href="/werkwijze/">Werkwijze</a></li>{'<li><a href="/realisaties/">Realisaties</a></li>' if VOOR_NA_KLAAR else ""}
-        <li><a href="/over-ons/">Over ons</a></li><li><a href="/voor-professionals/">Voor professionals</a></li><li><a href="/werkgebied/">Werkgebied</a></li>
+        <li><a href="/over-ons/">Over ons</a></li><li><a href="/voor-professionals/">Voor professionals</a></li><li><a href="/partners/">Partners</a></li><li><a href="/werkgebied/">Werkgebied</a></li>
         <li><a href="/veelgestelde-vragen/">Veelgestelde vragen</a></li></ul></details>
     </div>
     <div class="footer__onder">
-      <p>&copy; 2026 Laaiop. Werkgebied: provincie Antwerpen.</p>
+      <p>&copy; 2026 Laaiop. Werkgebied: provincie Antwerpen. BTW {SITE["btw"]}</p>
       <ul><li><a href="/privacybeleid/">Privacybeleid</a></li><li><a href="/cookiebeleid/">Cookiebeleid</a></li><li><a href="/algemene-voorwaarden/">Algemene voorwaarden</a></li></ul>
     </div>
     <p class="voet__woord" aria-hidden="true">{"".join('<span%s style="--l:%d">%s</span>' % (' class="voet__op"' if i > 3 else "", i, c) for i, c in enumerate("Laaiop"))}</p>
@@ -370,6 +370,7 @@ def org_schema():
         "hasOfferCatalog": {"@type": "OfferCatalog", "name": "Diensten van Laaiop", "itemListElement": [{"@type": "Offer", "itemOffered": {"@type": "Service", "name": d["naam"], "url": SITE["url"] + "/" + d["slug"] + "/"}} for d in DIENSTEN]},
     }
     if SITE.get("telefoon_link"): o["telephone"] = SITE["telefoon_link"]
+    if SITE.get("btw"): o["vatID"] = SITE["btw"].replace(" ", "").replace(".", "")
     if REVIEWS_KLAAR and PLACEHOLDERS.get("SCORE") and PLACEHOLDERS.get("AANTAL_REVIEWS"):
         o["aggregateRating"] = {"@type": "AggregateRating", "ratingValue": PLACEHOLDERS["SCORE"].replace(",", "."), "reviewCount": PLACEHOLDERS["AANTAL_REVIEWS"]}
     return o

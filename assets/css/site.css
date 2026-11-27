@@ -1047,3 +1047,10 @@ html.intro:not(.intro--klaar) :is(.hero__tekst > *, .paginahero__tekst > *, .hel
 /* Dienstpagina: "Zo krijg je je prijs" (stappen in plaats van bedragen) */
 .dienstprijs dd { font-size: 1.2rem; }
 .dienstprijs dt { font-size: .85rem; }
+
+/* Partners */
+.partnerkaart { display: grid; gap: 12px; justify-items: center; text-align: center; color: var(--wit); max-width: 340px; }
+.partnerkaart img { width: 148px; height: 148px; border-radius: 50%; box-shadow: 0 0 0 2px #D4A93A; }
+.partnerkaart h3 { font-size: var(--fs-h3); color: var(--wit); }
+.partnerkaart p { color: var(--nacht-zacht); font-size: .95rem; }
+.partnerkaart .tekstlink { color: var(--wit); }

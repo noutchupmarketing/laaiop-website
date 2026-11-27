@@ -53,6 +53,7 @@ def home():
     {tegels(kol=5)}
     <div class="ingangen">
       <a class="ingang ingang--staal" href="/voor-professionals/">{icoon("gebouw")}<span><strong>Notaris, makelaar, syndicus of bedrijf?</strong><span>Eén aanspreekpunt en oplevering op de afgesproken datum.</span></span><span class="tegel__pijl" aria-hidden="true">→</span></a>
+      <a class="ingang ingang--rustig" href="/partners/">{icoon("bezem")}<span><strong>Leeg én proper opgeleverd?</strong><span>Met onze schoonmaakpartner poetsen we het lege pand ook. Eén offerte, één factuur.</span></span><span class="tegel__pijl" aria-hidden="true">→</span></a>
     </div>
   </div>
 </section>"""
@@ -446,11 +447,12 @@ def professionals():
     <li>Sleutels ophalen en terugbezorgen, ook via de notaris of de makelaar</li>
     <li>Oplevering op de afgesproken datum, netjes en geveegd</li>
     <li>Fotoverslag van elke ruimte na afloop</li>
+    <li>Op vraag een eindschoonmaak door onze schoonmaakpartner: leeg en proper, klaar voor verkoop of verhuur</li>
     <li>Factuur met btw op naam van uw kantoor of bedrijf</li>
   </ul></div>
   <div class="stapel"><span class="eyebrow">Samenwerken</span><h2 style="font-size:var(--fs-h2)">Doorverwijzen naar Laaiop</h2>
   <p class="zacht">Heeft u klanten die een woning moeten leegmaken? Verwijs ze door naar Laaiop. Wij nemen binnen {ph("{{TERMIJN}}")} contact op, houden u op de hoogte en bezorgen u het fotoverslag.</p>
-  <p class="zacht">Vraag naar onze afspraken voor vaste partners.</p>
+  <p class="zacht">Vraag naar onze afspraken voor vaste partners, of lees hoe we met <a href="/partners/">andere bedrijven samenwerken</a>.</p>
   <div class="knoppen"><a class="knop knop--donker" href="#prijs-aanvragen">Neem contact op</a></div></div>
 </div></div></section>
 <section class="sectie sectie--mist"><div class="wrap">
@@ -460,6 +462,66 @@ def professionals():
     voeg_toe("voor-professionals/", "Ontruimingen voor notarissen, makelaars en syndici | Laaiop",
              "Het vaste aanspreekpunt voor ontruimingen in de provincie Antwerpen: voor notarissen, makelaars, syndici en bedrijven. Offerte vooraf, foto's als bewijs.",
              body, schema=[kruimel_schema([("Home", "/"), ("Voor professionals", None)], "voor-professionals/")], formeel=True, ctx="offerte")
+
+
+# ------------------------------------------------------------------ PARTNERS
+def partners():
+    paden = [("Home", "/"), ("Partners", None)]
+    kaarten = "".join(f"""<div class="partnerkaart">
+    <img src="/assets/img/{p["logo"]}.webp" width="360" height="360" alt="Logo van {p["naam"]}" loading="lazy">
+    <span class="label">{p["soort"]}</span>
+    <h3>{p["naam"]}</h3>
+    <p>{p["tekst"]}</p>
+    <a class="tekstlink" href="{p["url"]}" target="_blank" rel="noopener">Website van {p["naam"]}</a>
+  </div>""" for p in PARTNERS)
+    stappen_lp = "".join(f'<div class="factor">{icoon(i)}<h3>{t}</h3><p>{x}</p></div>' for i, t, x in [
+        ("camera", "1. Foto's", "Je stuurt ons foto's of we komen ze nemen. Zo zien we wat weg moet en wat gepoetst moet worden."),
+        ("euro", "2. Eén offerte", "Je krijgt één offerte van Laaiop voor de ontruiming en de schoonmaak samen. Je kiest zelf wat je nodig hebt."),
+        ("doos", "3. Leegmaken", "Laaiop maakt het pand leeg, sorteert alles en voert het correct af."),
+        ("bezem", "4. Proper opgeleverd", "Daarna poetst onze schoonmaakpartner het lege pand. Klaar voor de verkoop of de volgende huurder."),
+    ])
+    zoeken = "".join(f"<li>{x}</li>" for x in [
+        "Vastgoedmakelaars, notarissen en syndici",
+        "Verhuisfirma's en ladderliftverhuur",
+        "Aannemers, schilders en renovatiebedrijven",
+        "Tuinaanleggers en klusjesdiensten",
+        "Kringwinkels en sociale economie",
+        "Meubel- en elektrowinkels die willen laten leveren",
+    ])
+    body = f"""<section class="paginahero"><div class="wrap paginahero__in"><div class="paginahero__tekst">
+  {kruimel(paden)}
+  <h1>Samen met sterke partners</h1>
+  <p class="lead">Laaiop werkt samen met lokale vakmensen. Zo kunnen we meer voor je doen dan alleen leegmaken. Jij houdt één aanspreekpunt: Laaiop.</p>
+</div></div></section>
+<section class="sectie" aria-labelledby="lp-titel"><div class="wrap"><div class="twee twee--brede-links">
+  <div class="stapel">
+    <span class="eyebrow">Leeg &amp; Proper</span>
+    <h2 id="lp-titel" style="font-size:var(--fs-h2)">Wij maken het leeg. Onze partner maakt het proper.</h2>
+    <p class="zacht">Bij een verhuis of ontruiming wil je vaak twee dingen: het pand leeg en het pand proper. Samen met EV Cleaning bieden we dat aan als één pakket. Eén contactpersoon, één offerte, één factuur.</p>
+    <ul class="vinkjes vinkjes--rustig">
+      <li>Kasten en keuken, ook de oven en de dampkap</li>
+      <li>Sanitair, vloeren en ramen</li>
+      <li>Je kiest zelf wat je nodig hebt en betaalt enkel wat je kiest</li>
+      <li>Klaar voor de verkoop, de plaatsbeschrijving of de volgende huurder</li>
+    </ul>
+    <div class="knoppen"><a class="knop knop--primair" href="#prijs-aanvragen">Vraag Leeg &amp; Proper aan</a><a class="knop knop--rand" href="{wa_link("Hallo Laaiop, ik wil graag een prijs voor Leeg & Proper.")}" data-track="klik_whatsapp" data-locatie="partners" target="_blank" rel="noopener">{icoon("chat")}WhatsApp een foto</a></div>
+  </div>
+  <div class="paneel paneel--donker">{kaarten}</div>
+</div></div></section>
+<section class="sectie sectie--mist"><div class="wrap">
+  <div class="kop"><span class="eyebrow">Zo werkt het</span><h2>Leeg &amp; Proper in vier stappen</h2></div>
+  <div class="factoren">{stappen_lp}</div>
+</div></section>
+<section class="sectie" aria-labelledby="partner-worden"><div class="wrap"><div class="twee">
+  <div class="stapel"><span class="eyebrow">Partner worden</span><h2 id="partner-worden" style="font-size:var(--fs-h2)">Samenwerken met Laaiop?</h2>
+  <p class="zacht">We zoeken lokale bedrijven in de provincie Antwerpen die net als wij afspraken nakomen en netjes werken. Samen bieden we klanten een vollediger pakket, en we sturen elkaar opdrachten door.</p>
+  <div class="knoppen"><a class="knop knop--donker" href="mailto:{SITE["email"]}?subject=Samenwerking%20met%20Laaiop">{icoon("document")}Mail ons</a><a class="knop knop--rand" href="{tel_link()}" data-track="klik_telefoon" data-locatie="partners">{icoon("telefoon")}Bel {tel_tekst()}</a></div></div>
+  <div class="stapel"><span class="eyebrow">Wie we zoeken</span>
+  <ul class="vinkjes">{zoeken}</ul></div>
+</div></div></section>""" + prijsblok("Vraag Leeg &amp; Proper aan", "Stuur ons een paar duidelijke foto's van het pand. Je krijgt één voorlopige offerte voor de ontruiming en de schoonmaak samen, die we na ons bezoek bevestigen.", "woning")
+    voeg_toe("partners/", "Partners en Leeg & Proper: ontruiming met eindschoonmaak | Laaiop",
+             "Laaiop werkt samen met lokale partners. Met Leeg & Proper maken we je pand leeg en laat onze schoonmaakpartner EV Cleaning het proper achter. Eén offerte, één factuur.",
+             body, schema=[kruimel_schema(paden, "partners/")])
 
 
 # ------------------------------------------------------------------ WERKGEBIED
@@ -552,11 +614,11 @@ def juridisch(pad, titel, h1, secties):
 
 def juridische_paginas():
     juridisch("privacybeleid/", "Privacybeleid", "Privacybeleid", [
-        ("Wie zijn wij?", "Laaiop, e-mail " + SITE["email"] + ". Wij zijn verantwoordelijk voor de verwerking van je persoonsgegevens."),
+        ("Wie zijn wij?", "Laaiop, btw-nummer " + SITE["btw"] + ", e-mail " + SITE["email"] + ". Wij zijn verantwoordelijk voor de verwerking van je persoonsgegevens."),
         ("Welke gegevens", "Naam, telefoonnummer, e-mailadres, gemeente, de foto's die je ons stuurt en je opmerkingen."),
         ("Waarom", "Om je een prijs te bezorgen, de opdracht uit te voeren en te factureren. De rechtsgrond is de uitvoering van een overeenkomst of het nemen van stappen op jouw verzoek."),
         ("Hoe lang", "Aanvragen zonder opdracht bewaren we maximaal twaalf maanden. Facturen bewaren we zo lang als de wet voorschrijft."),
-        ("Met wie", "We delen je gegevens niet met derden, behalve met dienstverleners die ons helpen (zoals onze website- en e-mailhosting) en alleen voor dit doel."),
+        ("Met wie", "We delen je gegevens niet met derden, behalve met dienstverleners die ons helpen (zoals onze website- en e-mailhosting) en alleen voor dit doel. Kies je voor een dienst die we samen met een partner uitvoeren, zoals de eindschoonmaak bij Leeg & Proper, dan geven we die partner de gegevens en foto's die nodig zijn om de opdracht te plannen en uit te voeren."),
         ("Je rechten", "Je mag je gegevens inkijken, laten verbeteren of laten wissen. Mail naar " + SITE["email"] + ". Je kunt ook klacht indienen bij de Gegevensbeschermingsautoriteit."),
     ])
     juridisch("cookiebeleid/", "Cookiebeleid", "Cookiebeleid", [
@@ -568,6 +630,8 @@ def juridische_paginas():
         ("Prijs", "De prijs in onze bevestiging is vast en omvat laden, transport, afvoer en vegen, tenzij anders vermeld. Staat er op de dag van uitvoering duidelijk meer of ander afval dan op de foto's of bij het plaatsbezoek? Dan bespreken we een aangepaste prijs voor we het meenemen."),
         ("Wat we niet meenemen", "Asbest, gasflessen, munitie en andere gevaarlijke stoffen nemen we niet mee."),
         ("Betaling", "Betaling na uitvoering, op factuur."),
+        ("Werken met partners", "Sommige diensten voeren we uit samen met een partner, zoals de eindschoonmaak bij Leeg & Proper. Die partner werkt in onderaanneming van Laaiop. Laaiop blijft je aanspreekpunt en factureert het geheel."),
+        ("Onderneming", "Laaiop, btw-nummer " + SITE["btw"] + "."),
     ])
 
 
@@ -590,7 +654,7 @@ def bouw_paginas(g):
     prijzen(); werkwijze()
     if VOOR_NA_KLAAR:
         realisaties()
-    over_ons(); professionals(); werkgebied(); faq_pagina(); richtprijs(); bedankt()
+    over_ons(); professionals(); partners(); werkgebied(); faq_pagina(); richtprijs(); bedankt()
     juridische_paginas(); niet_gevonden()
 
 
@@ -599,13 +663,15 @@ def llms_txt(g):
     regels = ["# Laaiop", "",
               "> Laaiop is een opruim- en ontruimingsdienst uit de provincie Antwerpen (België). Laaiop maakt woningen, appartementen, garages, zolders, kelders, kantoren en winkelpanden leeg, haalt grofvuil, groenafval en bouwafval op, levert nieuwe meubels en toestellen (en neemt het oude mee) en reinigt dampkappen. Laaiop toont geen vaste prijzen: klanten sturen foto's of video's en krijgen (meestal binnen 12 uur) een voorlopige offerte, die na een bezoek ter plaatse bevestigd wordt. Alles wordt gesorteerd afgevoerd en bezemschoon opgeleverd.",
               "", "- Werkgebied: provincie Antwerpen (o.a. Antwerpen, Mechelen, Lier, Turnhout, Geel, Mol, Herentals, Brasschaat, Schoten, Mortsel, Boom, Kontich)",
-              "- Taal: Nederlands (Vlaams)", "- Contact: " + SITE["email"], "- Belofte: Wij laden op. Jij ademt op.", "", "## Diensten", ""]
+              "- Leeg & Proper: samen met schoonmaakpartner EV Cleaning levert Laaiop het pand na de ontruiming ook gepoetst op (één offerte, één factuur)",
+              "- Taal: Nederlands (Vlaams)", "- Contact: " + SITE["email"], "- Btw-nummer: " + SITE["btw"], "- Belofte: Wij laden op. Jij ademt op.", "", "## Diensten", ""]
     for d in DIENSTEN:
         regels.append("- [%s](%s/%s/): %s" % (d["naam"], SITE["url"], d["slug"], d["meta"]))
     regels += ["", "## Belangrijke pagina's", "",
                "- [Prijs en offerte](%s/prijzen/): hoe je een prijs krijgt en wat de prijs bepaalt" % SITE["url"],
                "- [Werkwijze](%s/werkwijze/): van foto tot lege ruimte, en hoe afval verwerkt wordt" % SITE["url"],
                "- [Voor professionals](%s/voor-professionals/): notarissen, makelaars, syndici en bedrijven" % SITE["url"],
+               "- [Partners](%s/partners/): Leeg & Proper met schoonmaakpartner EV Cleaning, en samenwerken met Laaiop" % SITE["url"],
                "- [Werkgebied](%s/werkgebied/): alle gemeenten" % SITE["url"],
                "- [Veelgestelde vragen](%s/veelgestelde-vragen/)" % SITE["url"],
                "- [Prijs aanvragen](%s/richtprijs/)" % SITE["url"], ""]

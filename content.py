@@ -14,6 +14,7 @@ SITE = {
     "naam": "Laaiop",
     "url": "https://www.laaiop.be",          # productiedomein (canonical, sitemap)
     "email": "info@laaiop.be",
+    "btw": "BE 1045.564.186",                 # btw-/ondernemingsnummer (footer, juridische pagina's, schema)
     "telefoon_link": "+32471795515",                    # bv. "+32470123456"  (voor tel:-links)
     "whatsapp_nummer": "32471795515",                  # bv. "32470123456"   (zonder + of spaties)
     "gtm_id": "GTM-N2ZTP6GS",                          # bv. "GTM-ABC1234"  (activeert ook cookiebanner)
@@ -76,6 +77,7 @@ DIENSTEN = [
             "De rest sorteren we en voeren we correct af. Nooit in een berm of bos",
             "Bezemschone oplevering, met foto's als u er niet bij kunt zijn",
             "Ook appartementen, serviceflats en kamers in een woonzorgcentrum. Voor appartementen regelen we ook een ladderlift. Die wordt apart aangerekend.",
+            "Leeg én proper? Onze schoonmaakpartner poetst het lege pand na de ontruiming. In dezelfde offerte en op dezelfde factuur.",
         ],
         "foto": ('herinneringen', "Handen die oude familiefoto's in een album aanwijzen", "Foto's, brieven, een trouwalbum. Laaiop legt persoonlijke spullen apart voor de familie. Dat doen we voordat we iets afvoeren."),
 
@@ -114,6 +116,7 @@ DIENSTEN = [
             "Elektrische toestellen gaan naar een Recupel-inzamelpunt",
             "Bruikbare meubels en huisraad krijgen een tweede leven",
             "Ook kelder, zolder, tuinhuis en garage in dezelfde beurt",
+            "Leeg én proper? Onze schoonmaakpartner poetst het lege pand na de ontruiming. In dezelfde offerte en op dezelfde factuur.",
         ],
         "foto": ('kamer-vol-dozen', 'Kamer volgestapeld met dozen, zakken en oud gerief', 'Zo begint het vaak: een kamer vol dozen en gerief. Laaiop neemt mee wat weg mag en laat staan wat blijft.'),
 
@@ -152,6 +155,7 @@ DIENSTEN = [
             "Beschermen van de lift en de gemeenschappelijke delen",
             "Afspraken met de syndicus of conciërge, als je dat wil",
             "Bezemschone oplevering en foto's voor de plaatsbeschrijving",
+            "Leeg én proper? Onze schoonmaakpartner poetst het lege appartement, klaar voor de plaatsbeschrijving. In dezelfde offerte en op dezelfde factuur.",
         ],
         "foto": ('lege-kamer', 'Lege, geveegde woonkamer met raam naar buiten', 'Zo levert Laaiop een appartement op: leeg, geveegd en klaar voor de plaatsbeschrijving.'),
 
@@ -225,6 +229,7 @@ DIENSTEN = [
             "Elektro en IT-materiaal naar een erkende verwerker",
             "Bruikbaar meubilair krijgt een tweede leven",
             "Fotoverslag bij de oplevering voor de verhuurder of eigenaar",
+            "Op vraag een eindschoonmaak door onze schoonmaakpartner, zodat het pand meteen klaar is voor de volgende huurder",
         ],
         "foto": ('leeg-kantoor', 'Lege kantoorruimte na een ontruiming', "Een lege verdieping, klaar voor de verhuurder. Laaiop levert op de afgesproken datum op, met foto's als bewijs."),
 
@@ -451,6 +456,7 @@ FAQ_ALGEMEEN = [
     ("Wat gebeurt er met spullen die nog bruikbaar zijn?", "Die krijgen een tweede leven via een kringwinkel of een goed doel. Metaal, hout, elektro en puin gaan elk naar de juiste verwerker. Niets belandt in een berm of bos."),
     ("In welke gemeenten werken jullie?", "In de hele provincie Antwerpen: van Antwerpen en Mechelen tot Lier, Turnhout, Geel, Mol en Herentals, en alle gemeenten daartussen."),
     ("Nemen jullie asbest mee?", "Nee. Asbest vraagt een erkende asbestverwijderaar. Twijfel je? Stuur een foto, dan zeggen we het je."),
+    ("Kunnen jullie het pand na de ontruiming ook laten poetsen?", "Ja. Samen met onze schoonmaakpartner EV Cleaning bieden we Leeg & Proper aan. Laaiop maakt het pand leeg, daarna poetst EV Cleaning alles: kasten, keuken, oven, dampkap, sanitair, vloeren en ramen. Je hebt één contactpersoon, één offerte en één factuur. Zo is je woning klaar voor de verkoop of de volgende huurder."),
     ("Krijg ik een factuur?", "Ja. Particulieren en bedrijven krijgen een factuur. Bedrijven met een btw-nummer krijgen een factuur op naam van het bedrijf."),
 ]
 
@@ -467,3 +473,15 @@ INBEGREPEN = {
     "meubels-toestellen-leveren": "Inclusief het meenemen van je oude toestel of meubel",
     "dampkap-reinigen": "Reinigen en ontvetten",
 }
+
+# Partners (pagina /partners/). Laaiop blijft altijd het aanspreekpunt van de klant.
+PARTNERS = [
+    {
+        "naam": "EV Cleaning",
+        "soort": "Schoonmaakpartner",
+        "url": "https://evwindowcleaning.be",
+        "logo": "partner-ev-cleaning",
+        "pakket": "Leeg & Proper",
+        "tekst": "EV Cleaning doet de volledige eindschoonmaak nadat Laaiop het pand heeft leeggemaakt. Kasten, keuken, oven, dampkap, sanitair, vloeren en ramen. Je kiest zelf wat je nodig hebt en betaalt enkel wat je kiest.",
+    },
+]
